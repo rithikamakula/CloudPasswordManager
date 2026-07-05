@@ -1,0 +1,57 @@
+/**
+ * theme.css
+ * ---------------------------------------------------------------------------
+ * Global design tokens for the Cloud Password Manager UI.
+ *
+ * These values were derived from the project's Figma design system
+ * (Outfit/Poppins fonts, 16px card radius, 8px input radius, gradient CTA
+ * buttons) and re-skinned into a "dark neon" palette per product direction.
+ *
+ * Import this file ONCE in src/main.jsx (or App.jsx) so every component
+ * can reference these variables via var(--token-name).
+ * ---------------------------------------------------------------------------
+ */
+
+:root {
+  /* ---------- Surfaces ---------- */
+  --color-bg-app: #0a0b14;         /* app background, near-black navy */
+  --color-bg-card: #12131f;        /* card / panel background */
+  --color-bg-input: #0f1120;       /* input field background */
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+
+  /* ---------- Brand / Accent ---------- */
+  --gradient-primary: linear-gradient(135deg, #ff2e9f 0%, #7b2fff 100%);
+  --color-accent-cyan: #00f0ff;    /* secondary accent: links, focus glow */
+  --color-accent-violet: #7b2fff;
+
+  /* ---------- Text ---------- */
+  --color-text-primary: #f5f6ff;
+  --color-text-secondary: #9b9fc2;
+  --color-text-muted: #6c7093;
+
+  /* ---------- Borders / States ---------- */
+  --color-border-default: #262a45;
+  --color-border-focus: #7b2fff;
+  --color-error: #ff3b5c;
+  --color-success: #00e6a8;
+
+  /* ---------- Radii ---------- */
+  --radius-card: 16px;
+  --radius-input: 8px;
+  --radius-pill: 999px;
+
+  /* ---------- Shadows / Glow ---------- */
+  --shadow-card: 0px 15px 30px 0px rgba(0, 0, 0, 0.35);
+  --glow-focus: 0 0 0 3px rgba(123, 47, 255, 0.25), 0 0 12px rgba(0, 240, 255, 0.15);
+
+  /* ---------- Typography ---------- */
+  --font-primary: "Outfit", sans-serif;
+  --font-mono-dots: "Poppins", sans-serif; /* used for masked password dots */
+
+  /* ---------- Spacing scale ---------- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+}

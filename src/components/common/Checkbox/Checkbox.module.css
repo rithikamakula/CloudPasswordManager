@@ -1,0 +1,37 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  user-select: none;
+}
+
+.box {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-input);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.box.checked {
+  background: var(--gradient-primary);
+  border-color: transparent;
+}
+
+.checkmark {
+  width: 10px;
+  height: 10px;
+  color: var(--color-text-primary);
+}
+
+.label {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}

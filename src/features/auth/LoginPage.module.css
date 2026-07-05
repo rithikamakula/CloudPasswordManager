@@ -1,0 +1,129 @@
+.page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-app);
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-lg);
+}
+
+/* Ambient neon glow blobs, echoing the ellipse accents from the Home screen */
+.page::before,
+.page::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.page::before {
+  background: #ff2e9f;
+  top: -120px;
+  left: -100px;
+}
+
+.page::after {
+  background: #00f0ff;
+  bottom: -140px;
+  right: -100px;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.logoBadge {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto var(--space-sm);
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 24px rgba(123, 47, 255, 0.45);
+}
+
+.title {
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--color-text-primary);
+}
+
+.subtitle {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.optionsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.forgotLink {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--color-accent-cyan);
+}
+
+.serverError {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  color: var(--color-error);
+  text-align: center;
+  margin: 0;
+}
+
+.footer {
+  text-align: center;
+  font-family: var(--font-primary);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.footerLink {
+  color: var(--color-accent-cyan);
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
