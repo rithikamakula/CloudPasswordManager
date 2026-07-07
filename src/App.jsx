@@ -23,7 +23,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginRoute />} />
-          <Route path="/signup" element={<SignupPage />} />
+          <Route path="/signup" element={<SignupRoute />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
           <Route
@@ -44,6 +44,16 @@ export default function App() {
           />
           <Route
             path="/vaults/new"
+            element={
+              <ProtectedRoute>
+                <CreateVaultPage />
+              </ProtectedRoute>
+            }
+          />
+          {/* TODO: give this its own EditVaultPage once we build that screen;
+              reusing the Create Vault stub for now so the route resolves. */}
+          <Route
+            path="/vaults/:id/edit"
             element={
               <ProtectedRoute>
                 <CreateVaultPage />
@@ -76,6 +86,21 @@ function LoginRoute() {
       onLoginSuccess={() => navigate("/dashboard")}
       onForgotPassword={() => navigate("/forgot-password")}
       onGoToSignup={() => navigate("/signup")}
+    />
+  );
+}
+
+/**
+ * SignupRoute
+ * Same pattern as LoginRoute — keeps SignupPage/SignupForm router-agnostic.
+ */
+function SignupRoute() {
+  const navigate = useNavigate();
+
+  return (
+    <SignupPage
+      onSignupSuccess={() => navigate("/dashboard")}
+      onGoToLogin={() => navigate("/login")}
     />
   );
 }

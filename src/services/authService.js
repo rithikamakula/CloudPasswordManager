@@ -50,6 +50,34 @@ export async function login({ email, password }) {
 }
 
 /**
+ * Calls the Spring Boot registration endpoint.
+ *
+ * Expected contract:
+ *   POST /api/auth/register
+ *     body:    { name: string, email: string, password: string }
+ *     success: 201 { token: string, user: {...} }
+ *     failure: 400/409 { message: string }
+ *
+ * @param {{ name: string, email: string, password: string }} details
+ * @returns {Promise<{ token: string, user: object }>}
+ * @throws {Error} with a user-facing message on failure
+ */
+export async function register({ name, email, password }) {
+  const response = await fetch(`${API_BASE_URL}/auth/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, password }),
+  });
+
+  if (!response.ok) {
+    const errorBody = await response.json().catch(() => null);
+    throw new Error(errorBody?.message || "Could not create your account.");
+  }
+
+  return response.json(); // { token, user }
+}
+
+/**
  * Persists the JWT so subsequent requests can be authenticated.
  * `remember` controls persistence lifetime:
  *  - true  -> localStorage (survives browser restarts)

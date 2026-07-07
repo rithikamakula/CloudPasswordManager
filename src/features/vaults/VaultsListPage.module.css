@@ -1,0 +1,43 @@
+.page {
+  min-height: 100vh;
+  background: var(--color-bg-app);
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 38px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.headerRow .backButton {
+  position: absolute;
+  left: 0;
+}
+
+.title {
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--color-text-primary);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--color-text-secondary);
+  font-family: var(--font-primary);
+  font-size: 14px;
+}

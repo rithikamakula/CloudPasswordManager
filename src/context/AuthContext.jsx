@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
 import {
   login as loginRequest,
+  register as registerRequest,
   storeToken,
   getStoredToken,
   clearStoredToken,
@@ -47,6 +48,25 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
+  const register = useCallback(async ({ name, email, password }) => {
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const response = await registerRequest({ name, email, password });
+      // Registration logs the user in immediately, same as a successful login.
+      storeToken(response.token, true);
+      setToken(response.token);
+      setUser(response.user ?? null);
+      return { success: true };
+    } catch (err) {
+      setError(err.message || "Could not create your account.");
+      return { success: false };
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
   const logout = useCallback(() => {
     clearStoredToken();
     setToken(null);
@@ -60,6 +80,7 @@ export function AuthProvider({ children }) {
     isLoading,
     error,
     login,
+    register,
     logout,
   };
 
